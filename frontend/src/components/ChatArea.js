@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import Icon from './Icon';
+import geminiService from '../services/gemini';
 import '../styles/ChatArea.css';
 
 const ChatArea = ({ setCurrentPage, voiceMode }) => {
@@ -20,7 +21,7 @@ const ChatArea = ({ setCurrentPage, voiceMode }) => {
   };
 
   useEffect(() => {
-    scrollToBottom();
+
   }, [messages]);
 
   const handleSend = async () => {
@@ -33,47 +34,42 @@ const ChatArea = ({ setCurrentPage, voiceMode }) => {
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     };
 
+    const currentInput = inputValue;
     setMessages([...messages, userMessage]);
     setInputValue('');
     setIsTyping(true);
 
-    // Simulate AI response with navigation capabilities
-    setTimeout(() => {
-      let aiResponse = `I understand you want help with "${inputValue}". Let me assist you with that.`;
-      let shouldNavigate = null;
-
-      // Simple keyword detection for navigation (in production, this would be AI-powered)
-      const lowerInput = inputValue.toLowerCase();
-      
-      if (lowerInput.includes('calendar') || lowerInput.includes('schedule')) {
-        aiResponse = 'I\'ll help you schedule your studies. Opening the calendar now...';
-        shouldNavigate = 'calendar';
-      } else if (lowerInput.includes('question') || lowerInput.includes('exam') || lowerInput.includes('pyq')) {
-        aiResponse = 'I\'ll analyze your previous year questions and predict exam patterns. Opening the question paper tool...';
-        shouldNavigate = 'questionpaper';
-      } else if (lowerInput.includes('mind map') || lowerInput.includes('mindmap')) {
-        aiResponse = 'I\'ll create a mind map for your study content. Opening the mind map view...';
-        shouldNavigate = 'mindmap';
-      } else if (lowerInput.includes('video') || lowerInput.includes('generate')) {
-        aiResponse = 'I\'ll generate an educational video based on your content. Opening the video generator...';
-        shouldNavigate = 'video';
-      }
+    try {
+      // Get AI response from Gemini with conversation history
+      const response = await geminiService.sendMessage(currentInput, messages);
 
       const aiMessage = {
         id: Date.now() + 1,
         type: 'ai',
-        text: aiResponse,
+        text: response.text,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       };
       
       setMessages(prev => [...prev, aiMessage]);
       setIsTyping(false);
 
-      // Navigate if needed
-      if (shouldNavigate) {
-        setTimeout(() => setCurrentPage(shouldNavigate), 1000);
+      // Navigate if AI determined a navigation intent
+      if (response.navigation) {
+        setTimeout(() => setCurrentPage(response.navigation), 1000);
       }
-    }, 1500);
+    } catch (error) {
+      console.error('Error getting AI response:', error);
+      
+      const errorMessage = {
+        id: Date.now() + 1,
+        type: 'ai',
+        text: 'I apologize, but I\'m having trouble connecting right now. Please check your internet connection and try again.',
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+      
+      setMessages(prev => [...prev, errorMessage]);
+      setIsTyping(false);
+    }
   };
 
   const handleKeyPress = (e) => {
