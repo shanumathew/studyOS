@@ -1,0 +1,192 @@
+/* Minimal Header Styles */
+.header {
+  background: white;
+  border-bottom: 2px solid var(--olive-accent);
+  padding: 15px 30px;
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Left Side - Menu & Logo */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-shrink: 0;
+}
+
+.menu-btn {
+  background: white;
+  border: 2px solid var(--olive-accent);
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  color: #2C3E50;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.menu-btn:hover {
+  background: var(--purple-primary);
+  border-color: var(--purple-primary);
+  color: white;
+}
+
+.app-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: default;
+}
+
+.app-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #2C3E50;
+  margin: 0;
+}
+
+/* Right Side - Controls */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Upload Button */
+.upload-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: var(--purple-primary);
+  border: none;
+  border-radius: 12px;
+  color: #000000;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.upload-btn:hover {
+  background: var(--purple-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(207, 109, 252, 0.3);
+}
+
+.upload-text {
+  font-size: 14px;
+  color: #000000;
+}
+
+/* Voice Mode Button */
+.voice-mode-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  background: white;
+  border: 2px solid var(--olive-accent);
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #000000;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.voice-mode-btn:hover {
+  background: white;
+  border-color: var(--purple-primary);
+  color: #000000;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(207, 109, 252, 0.2);
+}
+
+.voice-mode-btn.active {
+  background: var(--purple-primary);
+  border-color: var(--purple-primary);
+  color: #000000;
+}
+
+.voice-mode-btn.active:hover {
+  background: var(--purple-primary);
+  border-color: var(--purple-primary);
+  color: #000000;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(207, 109, 252, 0.3);
+}
+
+.voice-label {
+  font-size: 14px;
+  color: #000000;
+}
+
+/* AI Status Indicator */
+.ai-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: rgba(207, 109, 252, 0.1);
+  border: 2px solid var(--purple-primary);
+  border-radius: 12px;
+}
+
+.status-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #94A3B8;
+  position: relative;
+}
+
+.status-indicator.active {
+  background: #10B981;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+.status-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--purple-primary);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .header {
+    padding: 12px 15px;
+  }
+
+  .app-title {
+    font-size: 22px;
+  }
+
+  .upload-text,
+  .voice-label {
+    display: none;
+  }
+
+  .upload-btn,
+  .voice-mode-btn {
+    padding: 10px;
+  }
+
+  .status-text {
+    display: none;
+  }
+}
